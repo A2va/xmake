@@ -474,6 +474,7 @@ static luaL_Reg const g_os_functions[] = {
 };
 
 // the windows functions
+<<<<<<< HEAD
 #ifdef TB_CONFIG_OS_WINDOWS || defined(__COSMOPOLITAN__)
 static luaL_Reg const g_winos_functions[] = {
     { "cp_info", xm_winos_cp_info },
@@ -490,6 +491,22 @@ static luaL_Reg const g_winos_functions[] = {
     { "set_error_mode", xm_winos_set_error_mode },
     { "file_signature", xm_winos_file_signature },
     { tb_null, tb_null },
+=======
+#if defined(TB_CONFIG_OS_WINDOWS) || defined(__COSMOPOLITAN__)
+static luaL_Reg const g_winos_functions[] =
+{
+    { "cp_info",             xm_winos_cp_info           }
+,   { "console_cp",          xm_winos_console_cp        }
+,   { "console_output_cp",   xm_winos_console_output_cp }
+,   { "oem_cp",              xm_winos_oem_cp            }
+,   { "ansi_cp",             xm_winos_ansi_cp           }
+// ,   { "logical_drives",      xm_winos_logical_drives    }
+,   { "registry_query",      xm_winos_registry_query    }
+,   { "registry_keys",       xm_winos_registry_keys     }
+,   { "registry_values",     xm_winos_registry_values   }
+// ,   { "short_path",          xm_winos_short_path        }
+,   { tb_null,               tb_null                    }
+>>>>>>> baab0c16d (Remove logical_drives)
 };
 #endif
 

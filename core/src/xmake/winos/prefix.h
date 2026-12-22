@@ -25,8 +25,16 @@
  * includes
  */
 #include "../prefix.h"
+<<<<<<< HEAD
 #ifdef TB_CONFIG_OS_WINDOWS
 #include <windows.h>
+=======
+#if __COSMOPOLITAN__
+    #include <windowsesque.h>
+    // #define RegQueryInfoKeyW RegQueryInfoKey
+#elif TB_CONFIG_OS_WINDOWS
+    #include <windows.h>
+>>>>>>> baab0c16d (Remove logical_drives)
 #endif
 
 #endif
