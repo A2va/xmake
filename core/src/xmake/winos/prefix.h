@@ -25,29 +25,29 @@
  * includes
  */
 #include "../prefix.h"
-<<<<<<< HEAD
-#ifdef TB_CONFIG_OS_WINDOWS
-#include <windows.h>
-=======
-#if __COSMOPOLITAN__
+
+#ifdef __COSMOPOLITAN__
+    // windowsesque.h uses GNU typeof, but xmake builds as strict C99
     #define typeof __typeof
     #include <windowsesque.h>
+    #include <libc/nt/signals.h>
+    #include <libc/nt/signals.h>
+    // #include <libc/nt/struct/sid.h>
     #undef typeof
-   
-    // In the cosmopolitan windowsesque header HKEY is defined as int64_t and not a pointer
-    // #undef HKEY
-    // #define HKEY int64_t*
 
     #define RegOpenKeyExW RegOpenKeyEx
     #define RegQueryInfoKeyW RegQueryInfoKey
     #define RegEnumKeyExW RegEnumKeyEx
     #define RegEnumValueW RegEnumValue
-
-    // Temp def until PR is made to cosmopolitan
-    #define KEY_QUERY_VALUE         (0x0001)
-#elif TB_CONFIG_OS_WINDOWS
+    // In the cosmopolitan windowsesque header HKEY is defined as int64_t and not a pointer
+    // #undef HKEY
+    // #define HKEY int64_t*
+#elif defined(TB_CONFIG_OS_WINDOWS)
     #include <windows.h>
->>>>>>> baab0c16d (Remove logical_drives)
+    #include <windows.h>
+    #include <wintrust.h>
+    #include <softpub.h>
+    #include <wincrypt.h>
 #endif
 
 #endif

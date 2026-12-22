@@ -29,10 +29,10 @@
  * includes
  */
 #include "prefix.h"
-#include <windows.h>
-#include <wintrust.h>
-#include <softpub.h>
-#include <wincrypt.h>
+// #include <windows.h>
+// #include <wintrust.h>
+// #include <softpub.h>
+// #include <wincrypt.h>
 
 /* //////////////////////////////////////////////////////////////////////////////////////
  * types
@@ -67,7 +67,7 @@ static tb_bool_t tb_file_get_signature_info(tb_char_t const* filepath, tb_file_s
     if (!tb_path_absolute_w(filepath, wide_path, TB_PATH_MAXN)) {
         return tb_false;
     }
-    
+
     // init file info
     WINTRUST_FILE_INFO file_data = {0};
     file_data.cbStruct = sizeof(file_data);
