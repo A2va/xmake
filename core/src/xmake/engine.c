@@ -267,7 +267,7 @@ tb_int_t xm_bloom_filter_set(lua_State *lua);
 tb_int_t xm_bloom_filter_data_set(lua_State *lua);
 
 // the windows functions
-#ifdef TB_CONFIG_OS_WINDOWS || defined(__COSMOPOLITAN__)
+#ifdef TB_CONFIG_OS_WINDOWS
 tb_int_t xm_winos_cp_info(lua_State *lua);
 tb_int_t xm_winos_console_cp(lua_State *lua);
 tb_int_t xm_winos_console_output_cp(lua_State *lua);
