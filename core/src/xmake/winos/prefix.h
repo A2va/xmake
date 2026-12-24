@@ -39,6 +39,14 @@
     #define RegQueryInfoKeyW RegQueryInfoKey
     #define RegEnumKeyExW RegEnumKeyEx
     #define RegEnumValueW RegEnumValue
+
+    // For now go the hacky way
+    // wchar is 32 bits on linux but 16 bits on windows
+    // I just hopes this doesn't leak outside of this dir
+    #define tb_wchar_t char16_t
+
+
+
     // In the cosmopolitan windowsesque header HKEY is defined as int64_t and not a pointer
     // #undef HKEY
     // #define HKEY int64_t*

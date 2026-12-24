@@ -64,6 +64,7 @@ static tb_bool_t tb_file_get_signature_info(tb_char_t const* filepath, tb_file_s
 
     // convert path
     tb_wchar_t wide_path[TB_PATH_MAXN];
+    // TODO A2va Problem here tbox is not compiled for windows
     if (!tb_path_absolute_w(filepath, wide_path, TB_PATH_MAXN)) {
         return tb_false;
     }
